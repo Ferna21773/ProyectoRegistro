@@ -1,0 +1,111 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyectoRegistro.MainPage"
+             Title="Fase A - Grado">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+
+            <Image Source="universidad_israel.png"
+                    HeightRequest="60"
+                    WidthRequest="180"
+                    HorizontalOptions="Center"
+                    Aspect="AspectFit" />
+
+            <BoxView HeightRequest="10" Opacity="0" />
+            <!-- Espacio -->
+            <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="FASE A - GRADO"
+                   FontAttributes="Bold"
+                   FontSize="24"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Formulario de registro"
+                   HorizontalOptions="Center"
+                   FontSize="14" />
+            <Label Text="Complete la siguiente información para realizar su inscripción."
+                   HorizontalOptions="Center"
+                   FontSize="12" />
+
+            <!-- Datos Personales -->
+            <Frame BorderColor="LightGray" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Datos Personales" FontAttributes="Bold" />
+
+                    <HorizontalStackLayout>
+                        <Picker x:Name="tipoIdentificacion"
+                                WidthRequest="130"
+                                Title="Tipo ID">
+                            <Picker.Items>
+                                <x:String>CÉDULA</x:String>
+                                <x:String>PASAPORTE</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <Entry x:Name="txtIdentificacion"
+                               Placeholder="Número"
+                               Keyboard="Numeric" />
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout>
+                        <Entry x:Name="txtApellidoPaterno"
+                               Placeholder="Apellido Paterno" />
+                        <Entry x:Name="txtApellidoMaterno"
+                               Placeholder="Apellido Materno" />
+                    </HorizontalStackLayout>
+
+                    <Entry x:Name="txtNombres"
+                           Placeholder="Nombres Completos" />
+
+                    <Entry x:Name="txtTelefono"
+                           Placeholder="Teléfono personal"
+                           Keyboard="Telephone" />
+
+                    <Entry x:Name="txtCorreo"
+                           Placeholder="Correo personal" />
+
+                    <Entry x:Name="txtConfirmarCorreo"
+                           Placeholder="Confirmar correo" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Datos Académicos -->
+            <Frame BorderColor="LightGray" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="8">
+                    <Picker x:Name="pickerCarrera" Title="Carrera">
+                        <Picker.Items>
+                            <x:String>Ingeniería en Sistemas</x:String>
+                            <x:String>Administración</x:String>
+                            <x:String>Contabilidad</x:String>
+                            <x:String>Ciencias de la Educacion Basica</x:String>
+                            <x:String>Ciencias de la Educacion Inicial</x:String>
+                            <x:String>Electronica y Automatizacion</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Picker x:Name="pickerModalidad" Title="Modalidad">
+                        <Picker.Items>
+                            <x:String>Presencial</x:String>
+                            <x:String>Virtual</x:String>
+                            <x:String>Híbrida</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Picker x:Name="pickerCampus" Title="Campus">
+                        <Picker.Items>
+                            <x:String>Quito</x:String>
+                            <x:String>Guayaquil</x:String>
+                            <x:String>Cuenca</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Enviar Inscripción"
+                    BackgroundColor="#005CA9"
+                    TextColor="White"
+                    Clicked="OnEnviarClicked" />
+        </VerticalStackLayout>
+       </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
